@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f5f2" />
+  <title>Forma — Image Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Forma home"><span class="brand-mark">f.</span><span>forma<span class="brand-light"> studio</span></span></a>
+    <div class="topbar-center"><span class="status-dot"></span> YOUR CREATIVE WORKSPACE</div>
+    <div class="topbar-actions">
+      <button class="button button-quiet" id="resetAll">Reset edits</button>
+      <button class="button button-dark" id="downloadBtn" disabled><span>Export image</span><span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="left-rail">
+      <div class="rail-label">WORKSPACE</div>
+      <button class="rail-item active" data-tab="edit"><span class="rail-icon">◫</span><span>Edit</span></button>
+      <button class="rail-item" data-tab="background"><span class="rail-icon">◐</span><span>Background</span></button>
+      <div class="rail-divider"></div>
+      <div class="rail-note"><span class="note-icon">✳</span><p>Good images deserve<br>good finishing.</p></div>
+      <div class="rail-bottom">FORMA / 01</div>
+    </aside>
+
+    <section class="editor-area">
+      <div class="section-heading">
+        <div><div class="eyebrow">IMAGE WORKSPACE / <span id="modeLabel">EDIT</span></div><h1 id="pageTitle">Make it yours<span>.</span></h1></div>
+        <div class="image-meta" id="imageMeta">NO IMAGE SELECTED</div>
+      </div>
+
+      <div class="canvas-wrap" id="dropZone">
+        <div class="canvas-topline"><span>PREVIEW</span><span id="canvasDimensions">— × —</span></div>
+        <div class="canvas-stage" id="canvasStage">
+          <div class="empty-state" id="emptyState">
+            <div class="upload-symbol">＋</div>
+            <h2>Start with an image</h2>
+            <p>Drop a photo here, or browse your device.</p>
+            <button class="button button-dark" id="chooseImage">Choose an image <span>↗</span></button>
+            <span class="supported">JPG, PNG, WEBP · UP TO 20 MB</span>
+          </div>
+          <div class="preview-holder hidden" id="previewHolder">
+            <img id="previewImage" alt="Selected image preview" />
+            <div class="checkerboard hidden" id="checkerboard"></div>
+            <div class="compare-line hidden" id="compareLine"></div>
+          </div>
+          <div class="canvas-footer"><span id="previewStatus">READY WHEN YOU ARE</span><span>100%</span></div>
+        </div>
+      </div>
+
+      <section class="gallery-section">
+        <div class="gallery-heading"><div><span class="eyebrow">YOUR FILES</span><h2>Recent images</h2></div><button class="text-button" id="addMore">＋ Add images</button></div>
+        <div class="gallery-list" id="galleryList"><div class="gallery-empty">Your selected images will appear here.</div></div>
+      </section>
+    </section>
+
+    <aside class="controls-panel">
+      <div class="panel-tabs">
+        <button class="panel-tab active" data-panel="adjustments">Adjustments</button>
+        <button class="panel-tab" data-panel="filters">Filters</button>
+      </div>
+
+      <div id="editPanel">
+        <div class="control-group">
+          <div class="control-title"><span>LIGHT & TONE</span><span class="control-count">01—04</span></div>
+          <div class="slider-control"><div><label for="brightness">Brightness</label><output id="brightnessValue">100</output></div><input id="brightness" type="range" min="0" max="200" value="100"></div>
+          <div class="slider-control"><div><label for="contrast">Contrast</label><output id="contrastValue">100</output></div><input id="contrast" type="range" min="0" max="200" value="100"></div>
+          <div class="slider-control"><div><label for="saturation">Saturation</label><output id="saturationValue">100</output></div><input id="saturation" type="range" min="0" max="200" value="100"></div>
+          <div class="slider-control"><div><label for="grayscale">Grayscale</label><output id="grayscaleValue">0</output></div><input id="grayscale" type="range" min="0" max="100" value="0"></div>
+        </div>
+        <div class="control-group">
+          <div class="control-title"><span>DETAIL</span><span class="control-count">05—06</span></div>
+          <div class="slider-control"><div><label for="blur">Blur</label><output id="blurValue">0</output></div><input id="blur" type="range" min="0" max="10" step=".5" value="0"></div>
+          <div class="slider-control"><div><label for="warmth">Warmth</label><output id="warmthValue">0</output></div><input id="warmth" type="range" min="-50" max="50" value="0"></div>
+        </div>
+        <button class="panel-reset" id="resetAdjustments">↺ <span>Reset adjustments</span></button>
+      </div>
+
+      <div id="filterPanel" class="hidden">
+        <div class="control-title"><span>PRESET LOOKS</span><span class="control-count">01—05</span></div>
+        <div class="filter-grid">
+          <button class="filter-card selected" data-filter="original"><span class="filter-swatch swatch-original"></span><span>Original</span></button>
+          <button class="filter-card" data-filter="mono"><span class="filter-swatch swatch-mono"></span><span>Mono</span></button>
+          <button class="filter-card" data-filter="warm"><span class="filter-swatch swatch-warm"></span><span>Warm film</span></button>
+          <button class="filter-card" data-filter="fade"><span class="filter-swatch swatch-fade"></span><span>Soft fade</span></button>
+          <button class="filter-card" data-filter="cool"><span class="filter-swatch swatch-cool"></span><span>Cool tone</span></button>
+        </div>
+        <p class="filter-hint">Presets are a starting point. Fine-tune them with the adjustment controls.</p>
+      </div>
+
+      <div class="background-panel hidden" id="backgroundPanel">
+        <div class="control-title"><span>BACKGROUND REMOVER</span><span class="ai-tag">MODEL</span></div>
+        <div class="remove-card">
+          <div class="remove-icon">✳</div>
+          <h3>Subject, meet transparency.</h3>
+          <p>Automatically separate the main subject from its background. Best with clear photos of people or objects.</p>
+          <button class="button button-dark full" id="removeBgBtn" disabled>Remove background <span>✦</span></button>
+          <div class="progress-wrap hidden" id="bgProgress"><div class="progress-track"><span></span></div><small id="progressText">Preparing the model…</small></div>
+        </div>
+        <div class="control-group background-options">
+          <div class="control-title"><span>NEW BACKGROUND</span></div>
+          <label class="field-label" for="backgroundColor">Solid colour</label>
+          <div class="color-row"><input type="color" id="backgroundColor" value="#f3f0e9"><span id="colorHex">#F3F0E9</span><button class="text-button" id="transparentBg">Transparent</button></div>
+          <label class="field-label" for="backgroundUpload">Or use an image</label>
+          <label class="upload-small" for="backgroundUpload">＋ Choose background image</label>
+          <input class="visually-hidden" id="backgroundUpload" type="file" accept="image/*">
+        </div>
+        <p class="fine-print">Background removal runs in your browser using an open-source AI model. The first use downloads model files and may take a little while. Internet access is required for the first run.</p>
+      </div>
+    </aside>
+  </main>
+
+  <input class="visually-hidden" type="file" id="fileInput" accept="image/*" multiple>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
